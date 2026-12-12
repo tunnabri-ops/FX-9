@@ -1,0 +1,14 @@
+// Effects compose: main declares everything it (transitively) uses.
+// Delete !random or !clock below and `fx9 check` rejects the program.
+fn roll() -> int !random {
+    return randint(1, 6);
+}
+
+fn stamp() -> int !clock {
+    return now();
+}
+
+fn main() -> void !io, !random, !clock {
+    print("rolled " + str(roll()));
+    print("unix time " + str(stamp()));
+}

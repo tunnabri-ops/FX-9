@@ -1,0 +1,8 @@
+// A pure function cannot print — the checker proves it.
+fn greet(name: string) -> string !pure {
+    return "Hello, " + name + "!";
+}
+
+fn main() -> void !io {
+    print(greet("world"));
+}

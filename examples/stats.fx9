@@ -1,0 +1,33 @@
+// Value semantics: sorting a copy never touches the caller's list.
+fn sorted_copy(xs: list<int>) -> list<int> !pure {
+    mut out = xs;
+    mut i = 0;
+    while (i < len(out)) {
+        mut j = i + 1;
+        while (j < len(out)) {
+            if (out[j] < out[i]) {
+                let tmp = out[i];
+                out[i] = out[j];
+                out[j] = tmp;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return out;
+}
+
+fn sum(xs: list<int>) -> int !pure {
+    mut total = 0;
+    for x in xs {
+        total = total + x;
+    }
+    return total;
+}
+
+fn main() -> void !io {
+    let scores = [42, 7, 19, 7, 88];
+    print("sorted: " + str(sorted_copy(scores)));
+    print("original, untouched: " + str(scores));
+    print("sum: " + str(sum(scores)));
+}
